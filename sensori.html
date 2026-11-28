@@ -669,6 +669,44 @@ main.ygtb { --app-bg: #101010; --app-card: #252525; --app-text: #f4f2ed; --app-m
 .copy-email { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); font: 500 14px/1 var(--body); cursor: pointer; }
 .copy-email:hover { border-color: var(--ink); }
 .copy-email:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+
+/* You Got This, Bro.: room to breathe, and components that use the full width */
+main.ygtb .chapter { padding-bottom: clamp(88px, 11vw, 152px); }
+main.ygtb .chapter + .chapter { border-top: 1px solid var(--line); padding-top: clamp(64px, 8vw, 104px); }
+main.ygtb .chapter h2 { margin-bottom: 24px; max-width: 18ch; }
+main.ygtb .chapter h2 + p { font-size: clamp(18px, 1.5vw, 20px); line-height: 1.6; max-width: 58ch; color: var(--ink); }
+main.ygtb .chapter > p { max-width: 60ch; line-height: 1.65; }
+main.ygtb .chapter > :is(.strike, .principles, .surfaces, .anatomy, .deck, .flow-wrap, .annotate, .rules, .ship, .stats) { margin-top: clamp(48px, 6vw, 80px); }
+main.ygtb .chapter > :is(.strike, .principles, .surfaces, .anatomy, .deck, .flow-wrap, .annotate, .rules, .stats) + p { margin-top: clamp(48px, 6vw, 72px); }
+main.ygtb .chapter > :is(.deck, .anatomy, .surfaces, .annotate) + h3.sub,
+main.ygtb .chapter > h3.sub { margin-top: clamp(80px, 10vw, 120px); margin-bottom: 16px; font: 700 clamp(22px, 2vw, 28px)/1.2 var(--display); letter-spacing: -.015em; }
+main.ygtb .chapter > h3.sub + p { margin-top: 0; }
+main.ygtb .chapter > .note { margin-top: clamp(36px, 4vw, 52px); max-width: 64ch; }
+main.ygtb .strike { margin-bottom: 0; }
+main.ygtb .anatomy { gap: clamp(32px, 6vw, 88px); }
+main.ygtb .anat-notes, main.ygtb .ann-notes { gap: 28px; }
+
+/* Tone switcher and moments: choices on the left, the message on the right */
+main.ygtb .deck { max-width: none; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); align-items: stretch; }
+main.ygtb .tone-tabs { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 12px; }
+main.ygtb .tone-tabs button { padding: 18px 20px; }
+main.ygtb .tone-tabs button b { font-size: 16px; }
+main.ygtb .deck-card { min-height: clamp(320px, 32vw, 400px); padding: clamp(28px, 4vw, 48px); justify-content: flex-start; }
+main.ygtb .dc-line { font-size: clamp(34px, 4.2vw, 60px); max-width: 16ch; }
+.dc-foot { margin-top: auto; padding-top: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.dc-foot .dc-sign { margin: 0 !important; padding: 0; }
+.dc-foot .deck-next { background: var(--app-text); color: var(--app-bg); }
+.dc-foot .deck-next:focus-visible { outline-color: var(--app-text); }
+main.ygtb .mo-chips { flex-direction: column; flex-wrap: nowrap; gap: 8px; align-self: start; }
+main.ygtb .mo-chips button { width: 100%; text-align: left; min-height: 48px; padding: 0 18px; border-radius: 14px; font-size: 15px; }
+main.ygtb .dc-tag { margin-bottom: 6px !important; }
+
+@media (max-width: 900px) {
+  main.ygtb .deck { grid-template-columns: minmax(0, 1fr); }
+  main.ygtb .mo-chips { flex-direction: row; flex-wrap: wrap; }
+  main.ygtb .mo-chips button { width: auto; min-height: 40px; border-radius: 999px; }
+  main.ygtb .tone-tabs button { padding: 14px 16px; }
+}
 </style>
 </head>
 <body>
